@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorpresa ✨</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .flores {
+      display: flex;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .flores img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .flores img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 400px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      animation: aparecer 0.4s ease;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .close {
+      background: crimson;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    @keyframes aparecer {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💐 Una sorpresa especial 💐</h1>
+
+  <div class="flores">
+    <img src="https://i.imgur.com/8Km9tLL.png" alt="Flor 1" onclick="mostrarModal('https://i.imgur.com/Q9bK4sR.jpg','Siempre pienso en ti ❤️')">
+    <img src="https://i.imgur.com/8Km9tLL.png" alt="Flor 2" onclick="mostrarModal('https://i.imgur.com/dP9Qj9k.jpg','Eres mi persona favorita 🌸')">
+    <img src="https://i.imgur.com/8Km9tLL.png" alt="Flor 3" onclick="mostrarModal('https://i.imgur.com/Tl3t2DG.jpg','Gracias por estar en mi vida ✨')">
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <img id="modal-img" src="" alt="Imagen sorpresa">
+      <p id="modal-text"></p>
+      <button class="close" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    function mostrarModal(imgSrc, text) {
+      document.getElementById("modal-img").src = imgSrc;
+      document.getElementById("modal-text").textContent = text;
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function cerrarModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
